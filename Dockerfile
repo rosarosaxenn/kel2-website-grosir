@@ -21,8 +21,7 @@ RUN composer install \
     --no-interaction
 
 RUN mkdir -p writable/cache writable/logs writable/session writable/uploads writable/debugbar \
-    && chown -R www-data:www-data writable \
-    && chmod -R 775 writable
+    && chmod -R 777 writable
 
 ENV CI_ENVIRONMENT=production
 
