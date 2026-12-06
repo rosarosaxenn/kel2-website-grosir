@@ -1,69 +1,195 @@
-# CodeIgniter 4 Application Starter
+# 🛒 GROSIR BU DEWI
+### Sistem Informasi Manajemen Grosir Berbasis Web
 
-## What is CodeIgniter?
+**Grosir Bu Dewi** merupakan aplikasi berbasis web yang dikembangkan untuk membantu pengelolaan operasional toko grosir secara terintegrasi. Sistem ini dirancang untuk mempermudah pengelolaan produk, persediaan, transaksi penjualan, pembelian, pelanggan, supplier, serta penyajian laporan bisnis.
 
-CodeIgniter is a PHP full-stack web framework that is light, fast, flexible and secure.
-More information can be found at the [official site](https://codeigniter.com).
+Aplikasi ini dikembangkan menggunakan framework CodeIgniter 4 dengan database PostgreSQL.
 
-This repository holds a composer-installable app starter.
-It has been built from the
-[development repository](https://github.com/codeigniter4/CodeIgniter4).
+## 📌 Informasi Proyek
 
-More information about the plans for version 4 can be found in [CodeIgniter 4](https://forum.codeigniter.com/forumdisplay.php?fid=28) on the forums.
+| Informasi | Keterangan |
+|---|---|
+| Nama Aplikasi | Grosir Bu Dewi |
+| Jenis Aplikasi | Sistem Informasi Manajemen Grosir |
+| Platform | Web |
+| Framework | CodeIgniter 4 |
+| Bahasa Pemrograman | PHP |
+| Database | PostgreSQL |
+| Frontend | HTML, CSS, JavaScript |
+| Repository | GitHub |
 
-You can read the [user guide](https://codeigniter.com/user_guide/)
-corresponding to the latest version of the framework.
+## 🎯 Tujuan Pengembangan
 
-## Installation & updates
+1. Mempermudah pengelolaan operasional toko grosir.
+2. Meningkatkan efisiensi pencatatan transaksi penjualan dan pembelian.
+3. Mempermudah pemantauan stok dan persediaan barang.
+4. Membantu pemilik dalam memantau pendapatan dan pengeluaran.
+5. Menyediakan laporan bisnis berdasarkan data transaksi.
+6. Mengintegrasikan aktivitas pemilik, karyawan, dan pelanggan dalam satu sistem.
 
-`composer create-project codeigniter4/appstarter` then `composer update` whenever
-there is a new release of the framework.
+## ✨ Fitur Aplikasi
 
-When updating, check the release notes to see if there are any changes you might need to apply
-to your `app` folder. The affected files can be copied or merged from
-`vendor/codeigniter4/framework/app`.
+### 1. Pemilik (Owner)
+1. Dashboard dan ringkasan bisnis.
+2. Manajemen data produk.
+3. Manajemen kategori barang.
+4. Pengelolaan persediaan dan stok.
+5. Manajemen pembelian dan supplier.
+6. Pengelolaan penjualan.
+7. Manajemen data pelanggan.
+8. Pengelolaan data karyawan.
+9. Pengelolaan utang pelanggan.
+10. Laporan penjualan, pembelian, dan persediaan.
+11. Ekspor laporan dan dokumen PDF.
+12. Pengaturan toko.
 
-## Setup
+### 2. Karyawan
+1. Dashboard karyawan.
+2. Pengelolaan transaksi penjualan.
+3. Pengelolaan pesanan pelanggan.
+4. Pengelolaan persediaan sesuai hak akses.
+5. Pengelolaan barang rusak.
+6. Pengelolaan aktivitas operasional toko.
 
-Copy `env` to `.env` and tailor for your app, specifically the baseURL
-and any database settings.
+### 3. Pelanggan
+1. Registrasi dan login akun.
+2. Melihat katalog produk.
+3. Melihat detail produk.
+4. Mengelola keranjang belanja.
+5. Melakukan pemesanan.
+6. Melihat riwayat pesanan.
+7. Mengelola profil pelanggan.
+8. Melakukan pembayaran sesuai metode yang tersedia.
 
-## Important Change with index.php
+## 🛠️ Teknologi yang Digunakan
 
-`index.php` is no longer in the root of the project! It has been moved inside the *public* folder,
-for better security and separation of components.
+| Teknologi | Kegunaan |
+|---|---|
+| PHP | Backend aplikasi |
+| CodeIgniter 4 | Framework backend |
+| PostgreSQL | Database |
+| HTML5 | Struktur halaman |
+| CSS3 | Tampilan aplikasi |
+| JavaScript | Interaksi halaman |
+| Bootstrap / Tailwind CSS | Pengembangan antarmuka |
+| Composer | Manajemen dependensi PHP |
+| Git | Version control |
+| GitHub | Penyimpanan source code |
 
-This means that you should configure your web server to "point" to your project's *public* folder, and
-not to the project root. A better practice would be to configure a virtual host to point there. A poor practice would be to point your web server to the project root and expect to enter *public/...*, as the rest of your logic and the
-framework are exposed.
+## ⚙️ Persyaratan Sistem
 
-**Please** read the user guide for a better explanation of how CI4 works!
+Sebelum menjalankan aplikasi, pastikan perangkat sudah memiliki:
 
-## Repository Management
+1. PHP dengan versi yang memenuhi persyaratan CodeIgniter 4.
+2. Composer.
+3. PostgreSQL.
+4. Apache atau web server yang mendukung PHP.
+5. Git.
+6. Web browser.
 
-We use GitHub issues, in our main repository, to track **BUGS** and to track approved **DEVELOPMENT** work packages.
-We use our [forum](http://forum.codeigniter.com) to provide SUPPORT and to discuss
-FEATURE REQUESTS.
+## 🚀 Instalasi dan Menjalankan Aplikasi
 
-This repository is a "distribution" one, built by our release preparation script.
-Problems with it can be raised on our forum, or as issues in the main repository.
+### 1. Clone Repository
 
-## Server Requirements
+```bash
+git clone https://github.com/USERNAME/kel2-website-grosir.git
+```
 
-PHP version 8.2 or higher is required, with the following extensions installed:
+Masuk ke direktori proyek:
 
-- [intl](http://php.net/manual/en/intl.requirements.php)
-- [mbstring](http://php.net/manual/en/mbstring.installation.php)
+```bash
+cd kel2-website-grosir
+```
 
-> [!WARNING]
-> - The end of life date for PHP 7.4 was November 28, 2022.
-> - The end of life date for PHP 8.0 was November 26, 2023.
-> - The end of life date for PHP 8.1 was December 31, 2025.
-> - If you are still using below PHP 8.2, you should upgrade immediately.
-> - The end of life date for PHP 8.2 will be December 31, 2026.
+### 2. Install Dependencies
 
-Additionally, make sure that the following extensions are enabled in your PHP:
+```bash
+composer install
+```
 
-- json (enabled by default - don't turn it off)
-- [mysqlnd](http://php.net/manual/en/mysqlnd.install.php) if you plan to use MySQL
-- [libcurl](http://php.net/manual/en/curl.requirements.php) if you plan to use the HTTP\CURLRequest library
+### 3. Konfigurasi Environment
+
+Salin file `env` menjadi `.env`.
+
+Pada Windows:
+
+```powershell
+Copy-Item env .env
+```
+
+Sesuaikan konfigurasi aplikasi dan database pada file `.env`.
+
+### 4. Konfigurasi Database PostgreSQL
+
+Sesuaikan konfigurasi koneksi database dengan PostgreSQL yang digunakan.
+
+Contoh konfigurasi:
+
+```ini
+CI_ENVIRONMENT = development
+
+database.default.hostname = localhost
+database.default.database = grosir_bu_dewi
+database.default.username = postgres
+database.default.password = PASSWORD_DATABASE
+database.default.port = 5432
+database.default.DBDriver = Postgre
+```
+
+Ganti konfigurasi tersebut sesuai dengan lingkungan database masing masing.
+
+### 5. Siapkan Database
+
+Buat database PostgreSQL dengan nama yang sesuai dengan konfigurasi aplikasi.
+
+Import database proyek yang telah disiapkan ke PostgreSQL.
+
+### 6. Jalankan Aplikasi
+
+```bash
+php spark serve
+```
+
+Buka browser:
+
+```text
+http://localhost:8080
+```
+
+## 🔐 Keamanan Aplikasi
+
+Beberapa hal yang perlu diperhatikan:
+
+1. File `.env` tidak boleh diunggah ke repository publik.
+2. Password database harus disimpan dalam environment variables.
+3. API key dan kredensial layanan eksternal harus dijaga kerahasiaannya.
+4. Hak akses pengguna harus disesuaikan dengan peran masing masing.
+5. File upload harus divalidasi sebelum disimpan.
+6. Gunakan HTTPS pada lingkungan produksi.
+
+## 🗄️ Database dan Penyimpanan File
+
+Aplikasi menggunakan PostgreSQL sebagai sistem manajemen basis data.
+
+Penyimpanan gambar produk, foto profil, dan dokumen hasil unggahan aplikasi perlu menggunakan penyimpanan persisten pada lingkungan hosting agar file tidak hilang ketika aplikasi mengalami restart atau deployment ulang.
+
+## 🌐 Deployment
+
+Aplikasi dipersiapkan untuk deployment menggunakan layanan hosting yang mendukung PHP dan CodeIgniter 4.
+
+Repository GitHub digunakan sebagai sumber kode aplikasi, sedangkan database PostgreSQL dan penyimpanan file dikonfigurasi secara terpisah pada lingkungan hosting.
+
+## 👥 Pengembangan
+
+Proyek ini dikembangkan sebagai bagian dari kegiatan pembelajaran dan pengembangan perangkat lunak pada Program Studi Teknologi Rekayasa Perangkat Lunak, Politeknik Negeri Medan.
+
+## 📄 Lisensi
+
+Proyek ini dikembangkan untuk keperluan pembelajaran dan pengembangan sistem informasi Grosir Bu Dewi.
+
+---
+
+**GROSIR BU DEWI**
+
+*Sistem Informasi Manajemen Grosir Berbasis Web*
+
