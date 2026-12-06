@@ -1,0 +1,1261 @@
+/* ==========================================================
+   GROSIR BU DEWI | KARYAWAN CONSOLE
+   Layout mengikuti referensi: sidebar ungu, topbar putih,
+   latar krem, kartu putih, aksen kuning.
+========================================================== */
+
+:root {
+    --gb-purple: #352477;
+    --gb-purple-dark: #30216d;
+    --gb-purple-soft: #eee9f8;
+    --gb-yellow: #f5d64e;
+    --gb-cream: #fff8f2;
+    --gb-cream-soft: #fbf1e8;
+    --gb-white: #ffffff;
+    --gb-text: #30244d;
+    --gb-muted: #877d91;
+    --gb-border: #eee5dd;
+    --gb-green: #16865b;
+    --gb-red: #c92c2c;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--gb-cream);
+    color: var(--gb-text);
+    font-family: "DM Sans", sans-serif;
+    font-size: 13px;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+.material-symbols-outlined {
+    font-family: "Material Symbols Outlined";
+    font-weight: normal;
+    font-style: normal;
+    font-size: 20px;
+    line-height: 1;
+    display: inline-block;
+    white-space: nowrap;
+    direction: ltr;
+    -webkit-font-feature-settings: "liga";
+    -webkit-font-smoothing: antialiased;
+}
+
+/* APP SHELL */
+
+.app {
+    display: flex;
+    width: 100%;
+    min-height: 100vh;
+    overflow-x: clip;
+    background: var(--gb-cream);
+}
+
+.sidebar {
+    position: fixed;
+    inset: 0 auto 0 0;
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    width: 250px;
+    height: 100vh;
+    min-height: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+    background: var(--gb-purple-dark);
+    color: #fff;
+    scrollbar-width: thin;
+    scrollbar-color: #665697 transparent;
+    transition: width .24s ease;
+}
+
+.main {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 100vh;
+    margin-left: 250px;
+    transition: margin-left .24s ease;
+}
+
+/* BRAND */
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 72px;
+    padding: 11px 13px;
+    border-bottom: 1px solid rgba(255,255,255,.1);
+}
+
+.brand-mark {
+    display: flex;
+    flex: 0 0 38px;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: #fff;
+    color: var(--gb-purple);
+    overflow: hidden;
+    padding: 5px;
+}
+
+.brand-mark svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.brand-text {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+    gap: 3px;
+}
+
+.brand-text b {
+    overflow: hidden;
+    color: #fff;
+    font-size: 10px;
+    letter-spacing: .35px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.brand-text small {
+    color: #cfc4eb;
+    font-size: 8px;
+    letter-spacing: .8px;
+    white-space: nowrap;
+}
+
+.collapse {
+    display: flex;
+    flex: 0 0 26px;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    padding: 0;
+    border: 1px solid rgba(255,255,255,.17);
+    border-radius: 7px;
+    background: rgba(255,255,255,.08);
+    color: #fff;
+    transition: background .2s ease;
+}
+
+.collapse:hover {
+    background: rgba(255,255,255,.2);
+}
+
+.collapse .material-symbols-outlined {
+    font-size: 18px;
+}
+
+/* MENU */
+
+.menu {
+    display: flex;
+    flex: 1 0 auto;
+    flex-direction: column;
+    gap: 4px;
+    padding: 14px 11px 18px;
+}
+
+.menu a {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-height: 37px;
+    padding: 8px 9px;
+    border-radius: 7px;
+    color: #d8d0eb;
+    font-size: 11px;
+    font-weight: 500;
+    transition: color .18s ease, background .18s ease;
+}
+
+.menu a > .material-symbols-outlined {
+    flex: 0 0 17px;
+    width: 17px;
+    color: #d8d0eb;
+    font-size: 17px;
+}
+
+.menu a:hover {
+    background: rgba(255,255,255,.1);
+    color: #fff;
+}
+
+.menu a:hover > .material-symbols-outlined {
+    color: #fff;
+}
+
+.menu a.aktif {
+    background: var(--gb-yellow);
+    color: #39296f;
+    font-weight: 700;
+    box-shadow: 0 2px 7px rgba(0,0,0,.12);
+}
+
+.menu a.aktif > .material-symbols-outlined {
+    color: #39296f;
+}
+
+.menu .label {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.badge {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    padding: 3px 6px;
+    border-radius: 20px;
+    background: var(--gb-yellow);
+    color: #574300;
+    font-size: 8px;
+    font-style: normal;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.badge.merah {
+    background: #d72d2d;
+    color: #fff;
+}
+
+.badge.kuning {
+    background: #f5d64e;
+    color: #574300;
+}
+
+/* SIDEBAR PROFILE AND LOGOUT */
+
+.sidebar-footer {
+    flex: 0 0 auto;
+    margin-top: auto;
+    padding: 10px 11px 12px;
+    border-top: 1px solid rgba(255,255,255,.12);
+    background: rgba(18,10,51,.2);
+}
+
+.sidebar-profile {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    padding: 4px 3px 10px;
+    color: #fff;
+}
+
+.sidebar-avatar {
+    display: flex;
+    flex: 0 0 32px;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border: 2px solid rgba(255,255,255,.25);
+    border-radius: 50%;
+    background: #e9ddf5;
+    color: var(--gb-purple);
+    overflow: hidden;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.sidebar-avatar img,
+.avatar img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: inherit;
+    object-fit: cover;
+}
+
+.sidebar-avatar > span,
+.avatar > span {
+    display: grid;
+    width: 100%;
+    height: 100%;
+    place-items: center;
+}
+
+.sidebar-profile-info {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+    gap: 3px;
+}
+
+.sidebar-profile-info b {
+    overflow: hidden;
+    color: #fff;
+    font-size: 10px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.sidebar-profile-info small {
+    overflow: hidden;
+    color: #d1c6e9;
+    font-size: 8px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.sidebar-logout {
+    margin: 0;
+}
+
+.sidebar-logout button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    width: 100%;
+    min-height: 29px;
+    padding: 6px 8px;
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 7px;
+    background: rgba(255,255,255,.08);
+    color: #fff;
+    font-size: 10px;
+    transition: background .18s ease;
+}
+
+.sidebar-logout button:hover {
+    background: rgba(255,255,255,.19);
+}
+
+.sidebar-logout .material-symbols-outlined {
+    font-size: 15px;
+}
+
+/* TOPBAR */
+
+.topbar {
+    position: sticky;
+    top: 0;
+    z-index: 80;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    width: 100%;
+    height: 58px;
+    min-height: 58px;
+    padding: 0 20px;
+    border-bottom: 1px solid #eee8e2;
+    background: #fff;
+}
+
+.crumb {
+    display: flex;
+    flex: 0 0 185px;
+    align-items: center;
+    gap: 7px;
+    min-width: 0;
+    color: var(--gb-purple);
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.crumb .material-symbols-outlined {
+    font-size: 18px;
+}
+
+.search {
+    display: flex;
+    flex: 1 1 300px;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    max-width: 390px;
+    height: 34px;
+    margin: 0 auto;
+    padding: 0 10px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    background: #faf2eb;
+}
+
+.search:focus-within {
+    border-color: #c8b8e5;
+    background: #fff;
+}
+
+.search .material-symbols-outlined {
+    color: #93889e;
+    font-size: 17px;
+}
+
+.search input {
+    width: 100%;
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: var(--gb-text);
+    font-size: 10px;
+}
+
+.search input::placeholder {
+    color: #a49aaa;
+}
+
+.icon-btn {
+    position: relative;
+    display: flex;
+    flex: 0 0 32px;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--gb-purple);
+}
+
+.icon-btn:hover {
+    background: var(--gb-purple-soft);
+}
+
+.icon-btn .material-symbols-outlined {
+    font-size: 19px;
+}
+
+.dot {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    width: 7px;
+    height: 7px;
+    border: 1px solid #fff;
+    border-radius: 50%;
+    background: #df3838;
+}
+
+/* TOPBAR ACCOUNT */
+
+.akun {
+    position: relative;
+    flex: 0 0 auto;
+}
+
+.akun summary {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--gb-text);
+    font-size: 10px;
+    font-weight: 700;
+    list-style: none;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.akun summary::-webkit-details-marker {
+    display: none;
+}
+
+.akun summary > .material-symbols-outlined {
+    color: #897f91;
+    font-size: 16px;
+}
+
+.avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 29px;
+    height: 29px;
+    border-radius: 50%;
+    background: #e8def4;
+    color: var(--gb-purple);
+    overflow: hidden;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.akun-menu {
+    position: absolute;
+    top: 40px;
+    right: 0;
+    z-index: 200;
+    width: 190px;
+    padding: 7px;
+    border: 1px solid var(--gb-border);
+    border-radius: 10px;
+    background: #fff;
+    box-shadow: 0 9px 25px rgba(40,25,70,.14);
+}
+
+.akun-info {
+    padding: 9px 10px;
+    margin-bottom: 5px;
+    border-bottom: 1px solid #f0eae4;
+}
+
+.akun-info b,
+.akun-info small {
+    display: block;
+}
+
+.akun-info b {
+    color: var(--gb-purple);
+    font-size: 11px;
+}
+
+.akun-info small {
+    margin-top: 3px;
+    color: var(--gb-muted);
+    font-size: 9px;
+}
+
+.akun-menu a,
+.akun-menu button {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    padding: 9px 10px;
+    border: 0;
+    border-radius: 7px;
+    background: transparent;
+    color: var(--gb-text);
+    font-size: 10px;
+    text-align: left;
+}
+
+.akun-menu a:hover,
+.akun-menu button:hover {
+    background: var(--gb-purple-soft);
+    color: var(--gb-purple);
+}
+
+.akun-menu .material-symbols-outlined {
+    font-size: 16px;
+}
+
+/* CONTENT */
+
+.content {
+    flex: 1;
+    width: 100%;
+    min-width: 0;
+    padding: 18px;
+    background: var(--gb-cream);
+}
+
+.content > * {
+    max-width: 100%;
+}
+
+.alert {
+    padding: 11px 14px;
+    margin-bottom: 14px;
+    border-radius: 9px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.alert.ok {
+    border: 1px solid #bce6d0;
+    background: #ddf4e8;
+    color: #126d49;
+}
+
+.alert.err {
+    border: 1px solid #f2c7be;
+    background: #fce7e3;
+    color: #ae2c20;
+}
+
+/* DASHBOARD VISUAL INTEGRATION
+   Komponen .kd tetap menggunakan CSS internal dashboard.php.
+   Bagian ini hanya menyelaraskan warna dan permukaan. */
+
+.kd {
+    width: 100%;
+    color: var(--gb-text);
+}
+
+.kd-hero {
+    border-color: #f0e2d4 !important;
+    background: linear-gradient(115deg, #f8ede1, #fff8ee) !important;
+}
+
+.kd-panel,
+.kd-stat,
+.kd-aksi {
+    border-color: #f0e9e3 !important;
+    background: #fff !important;
+}
+
+.kd-panel {
+    box-shadow: 0 2px 8px rgba(55,35,90,.025);
+}
+
+.kd-stat:hover,
+.kd-aksi:hover {
+    border-color: #c9bce5 !important;
+    box-shadow: 0 7px 20px rgba(50,36,112,.09) !important;
+}
+
+.kd-tombol,
+.kd-mini.gelap {
+    background: var(--gb-purple) !important;
+}
+
+.kd-tombol:hover,
+.kd-mini.gelap:hover {
+    background: #49358c !important;
+}
+
+.kd-lebar {
+    background: #fbf1e7 !important;
+    color: var(--gb-purple) !important;
+}
+
+.kd-lebar:hover {
+    background: #f3e5d7 !important;
+}
+
+/* COLLAPSED SIDEBAR */
+
+.app.ciut .sidebar {
+    width: 76px;
+}
+
+.app.ciut .main {
+    margin-left: 76px;
+}
+
+.app.ciut .brand {
+    justify-content: center;
+    gap: 4px;
+    padding: 10px 6px;
+}
+
+.app.ciut .brand-text {
+    display: none;
+}
+
+.app.ciut .collapse {
+    flex-basis: 25px;
+    width: 25px;
+    height: 25px;
+}
+
+.app.ciut .collapse .material-symbols-outlined {
+    transform: rotate(180deg);
+}
+
+.app.ciut .menu {
+    padding-right: 8px;
+    padding-left: 8px;
+}
+
+.app.ciut .menu a {
+    justify-content: center;
+    padding: 10px 5px;
+}
+
+.app.ciut .menu .label,
+.app.ciut .menu .badge {
+    display: none;
+}
+
+.app.ciut .menu a > .material-symbols-outlined {
+    flex-basis: auto;
+    width: auto;
+    font-size: 20px;
+}
+
+.app.ciut .sidebar-footer {
+    padding-right: 7px;
+    padding-left: 7px;
+}
+
+.app.ciut .sidebar-profile {
+    justify-content: center;
+    padding-right: 0;
+    padding-left: 0;
+}
+
+.app.ciut .sidebar-profile-info,
+.app.ciut .sidebar-logout button span:last-child {
+    display: none;
+}
+
+.app.ciut .sidebar-logout button {
+    justify-content: center;
+    padding-right: 4px;
+    padding-left: 4px;
+}
+
+/* SCROLLBAR */
+
+.sidebar::-webkit-scrollbar {
+    width: 4px;
+}
+
+.sidebar::-webkit-scrollbar-thumb {
+    border-radius: 10px;
+    background: #665697;
+}
+
+.sidebar::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+/* TABLET */
+
+@media (max-width: 1100px) {
+    .sidebar {
+        width: 220px;
+    }
+
+    .main {
+        margin-left: 220px;
+    }
+
+    .crumb {
+        flex-basis: 135px;
+    }
+
+    .topbar {
+        gap: 11px;
+        padding-right: 14px;
+        padding-left: 14px;
+    }
+
+    .content {
+        padding: 14px;
+    }
+}
+
+/* SMALL TABLET */
+
+@media (max-width: 850px) {
+    .sidebar {
+        width: 76px;
+    }
+
+    .main {
+        margin-left: 76px;
+    }
+
+    .brand {
+        justify-content: center;
+        gap: 4px;
+        padding: 10px 6px;
+    }
+
+    .brand-text,
+    .menu .label,
+    .menu .badge,
+    .sidebar-profile-info,
+    .sidebar-logout button span:last-child {
+        display: none;
+    }
+
+    .collapse .material-symbols-outlined {
+        transform: rotate(180deg);
+    }
+
+    .menu {
+        padding-right: 8px;
+        padding-left: 8px;
+    }
+
+    .menu a {
+        justify-content: center;
+        padding: 10px 5px;
+    }
+
+    .menu a > .material-symbols-outlined {
+        flex-basis: auto;
+        width: auto;
+        font-size: 20px;
+    }
+
+    .sidebar-profile {
+        justify-content: center;
+    }
+
+    .sidebar-logout button {
+        justify-content: center;
+    }
+
+    .crumb {
+        flex-basis: auto;
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+    .sidebar {
+        width: 62px;
+    }
+
+    .main {
+        margin-left: 62px;
+    }
+
+    .brand {
+        min-height: 60px;
+        padding: 8px 4px;
+    }
+
+    .brand-mark {
+        flex-basis: 34px;
+        width: 34px;
+        height: 34px;
+    }
+
+    .collapse {
+        display: none;
+    }
+
+    .menu {
+        gap: 6px;
+        padding: 10px 5px;
+    }
+
+    .menu a {
+        min-height: 38px;
+        padding: 8px 4px;
+    }
+
+    .topbar {
+        height: 52px;
+        min-height: 52px;
+        gap: 6px;
+        padding: 0 7px;
+    }
+
+    .crumb {
+        display: none;
+    }
+
+    .search {
+        height: 31px;
+        padding: 0 7px;
+    }
+
+    .search input {
+        font-size: 9px;
+    }
+
+    .icon-btn {
+        flex-basis: 27px;
+        width: 27px;
+        height: 27px;
+    }
+
+    .akun summary {
+        gap: 3px;
+        font-size: 0;
+    }
+
+    .akun summary > .material-symbols-outlined {
+        display: none;
+    }
+
+    .avatar {
+        width: 27px;
+        height: 27px;
+    }
+
+    .content {
+        padding: 9px;
+    }
+}
+
+/* VERY SMALL MOBILE */
+
+@media (max-width: 380px) {
+    .sidebar {
+        width: 54px;
+    }
+
+    .main {
+        margin-left: 54px;
+    }
+
+    .menu {
+        padding-right: 4px;
+        padding-left: 4px;
+    }
+
+    .menu a > .material-symbols-outlined {
+        font-size: 18px;
+    }
+
+    .content {
+        padding: 7px;
+    }
+}
+
+
+/* LOGO USAHA DAN FOTO PROFIL */
+.brand-mark {
+    padding: 5px;
+    box-shadow: inset 0 0 0 1px rgba(53,36,119,.08);
+}
+
+.sidebar-avatar,
+.avatar {
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.sidebar-profile:hover .sidebar-avatar,
+.akun summary:hover .avatar {
+    box-shadow: 0 0 0 3px rgba(245,214,78,.35);
+}
+
+
+/* LOGO USAHA DARI FILE GAMBAR */
+.brand-mark img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+    border-radius: 7px;
+}
+
+/* Ikon rumah pada breadcrumb topbar */
+.crumb .material-symbols-outlined {
+    color: var(--gb-purple);
+    font-size: 20px;
+}
+
+
+/* CHIP STOK KOSONG: LATAR MERAH, SEMUA TEKS PUTIH */
+.kd-chip.merah {
+    background: #C92C2C !important;
+    border: 1px solid #C92C2C !important;
+    color: #FFFFFF !important;
+}
+
+.kd-chip.merah span,
+.kd-chip.merah b {
+    color: #FFFFFF !important;
+}
+
+
+/* MEMPERBAIKI TULISAN PADA BADGE MERAH */
+.kd .kd-pill.merah,
+.kd .kd-pill.merah *,
+.kd .kd-chip.merah,
+.kd .kd-chip.merah * {
+    color: #FFFFFF !important;
+    -webkit-text-fill-color: #FFFFFF !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+/* BACKGROUND BADGE MERAH */
+.kd .kd-pill.merah {
+    background: #BB240A !important;
+    border: 1px solid #BB240A !important;
+}
+
+.kd .kd-chip.merah {
+    background: #BB240A !important;
+    border: 1px solid #BB240A !important;
+}
+
+
+/* ==========================================
+   SIDEBAR FINAL
+   Menyesuaikan gambar referensi Grosir Bu Dewi
+========================================== */
+
+@media (min-width: 851px) {
+
+    .sidebar {
+        width: 250px;
+        background: #30216d;
+        overflow-x: hidden;
+        overflow-y: auto;
+    }
+
+    .main {
+        margin-left: 250px;
+    }
+
+    /* Header logo dan identitas usaha */
+    .brand {
+        min-height: 76px;
+        padding: 12px 13px;
+        gap: 11px;
+        border-bottom: 1px solid rgba(255,255,255,.13);
+    }
+
+    .brand-mark {
+        flex: 0 0 42px;
+        width: 42px;
+        height: 42px;
+        padding: 4px;
+        border-radius: 10px;
+        background: #fff;
+    }
+
+    .brand-mark img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+    }
+
+    .brand-text b {
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: .2px;
+    }
+
+    .brand-text small {
+        font-size: 9px;
+        letter-spacing: .8px;
+    }
+
+    .collapse {
+        flex: 0 0 30px;
+        width: 30px;
+        height: 30px;
+        border-radius: 8px;
+    }
+
+    .collapse .material-symbols-outlined {
+        font-size: 21px;
+    }
+
+    /* Menu sidebar */
+    .menu {
+        flex: 1 0 auto;
+        gap: 3px;
+        padding: 14px 11px 20px;
+    }
+
+    .menu a {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        min-height: 42px;
+        padding: 9px 10px;
+        border-radius: 7px;
+        font-size: 12px;
+        font-weight: 500;
+        color: #ded8ef;
+    }
+
+    .menu a > .material-symbols-outlined {
+        flex: 0 0 18px;
+        width: 18px;
+        font-size: 18px;
+        color: #ded8ef;
+    }
+
+    .menu a:hover {
+        background: rgba(255,255,255,.12);
+        color: #fff;
+    }
+
+    .menu a.aktif {
+        min-height: 42px;
+        background: #f5d64e;
+        color: #352477;
+        font-weight: 800;
+    }
+
+    .menu a.aktif > .material-symbols-outlined {
+        color: #352477;
+    }
+
+    .menu .label {
+        font-size: 12px;
+    }
+
+    /* Badge pemberitahuan */
+    .menu .badge {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 3px 7px;
+        border-radius: 20px;
+        font-size: 8px;
+        font-weight: 800;
+        white-space: nowrap;
+    }
+
+    .menu .badge.merah {
+        background: #d72d2d;
+        color: #fff;
+    }
+
+    .menu .badge.kuning {
+        background: #f5d64e;
+        color: #574300;
+    }
+
+    /* Profil karyawan */
+    .sidebar-footer {
+        padding: 11px;
+        margin-top: auto;
+        background: rgba(18,10,51,.2);
+    }
+
+    .sidebar-avatar {
+        width: 34px;
+        height: 34px;
+    }
+
+    .sidebar-profile-info b {
+        font-size: 11px;
+    }
+
+    .sidebar-profile-info small {
+        font-size: 9px;
+    }
+}
+
+/* Tampilan sidebar ciut */
+.app.ciut .sidebar {
+    width: 76px;
+}
+
+.app.ciut .main {
+    margin-left: 76px;
+}
+
+.app.ciut .brand {
+    justify-content: center;
+    padding: 10px 6px;
+}
+
+.app.ciut .brand-text {
+    display: none;
+}
+
+.app.ciut .menu a {
+    justify-content: center;
+}
+
+.app.ciut .menu .label,
+.app.ciut .menu .badge {
+    display: none;
+}
+
+/* Memastikan badge merah memiliki tulisan putih */
+.menu .badge.merah,
+.menu .badge.merah * {
+    color: #fff !important;
+    -webkit-text-fill-color: #fff !important;
+}
+
+/* Scrollbar sidebar */
+.sidebar::-webkit-scrollbar {
+    width: 5px;
+}
+
+.sidebar::-webkit-scrollbar-thumb {
+    background: #665697;
+    border-radius: 10px;
+}
+
+.sidebar::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+
+/* =========================================
+   TOPBAR BREADCRUMB
+========================================= */
+
+.topbar .crumb {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    height: 100%;
+    white-space: nowrap;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+}
+
+.topbar .crumb-home {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #8A8196;
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.2s ease;
+}
+
+.topbar .crumb-home:hover {
+    color: #2F2270;
+}
+
+.topbar .crumb-home .material-symbols-outlined {
+    font-size: 15px;
+}
+
+.topbar .crumb-separator {
+    color: #B8AFC0;
+    font-size: 13px;
+}
+
+.topbar .crumb-active {
+    color: #2F2270;
+    font-weight: 700;
+}
+
+.topbar .crumb-divider {
+    width: 1px;
+    height: 20px;
+    background: #EADFD2;
+    margin-left: 10px;
+}

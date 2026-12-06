@@ -1,0 +1,19 @@
+/* Penyesuaian halaman Barang Rusak di dalam layout utama karyawan */
+.barang-rusak-page {
+    color: #29243b;
+    min-width: 0;
+}
+.barang-rusak-page * {
+    box-sizing: border-box;
+}
+.barang-rusak-page .overflow-x-auto {
+    max-width: 100%;
+}
+@media (max-width: 768px) {
+    .barang-rusak-page {
+        padding: 16px !important;
+    }
+    .barang-rusak-page h1 {
+        font-size: 1.8rem;
+    }
+}

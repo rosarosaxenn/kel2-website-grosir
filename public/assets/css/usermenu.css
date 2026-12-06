@@ -1,0 +1,176 @@
+/* =========================================================
+   DROPDOWN AKUN — Grosir Bu Dewi
+   Lokasi: public/assets/css/user-menu.css
+   Pakai variabel warna dari style.css (--purple, --gold, --brown)
+   ========================================================= */
+
+.user-menu { position: relative; }
+
+.user-trigger {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: none;
+    border: 0;
+    cursor: pointer;
+    font: inherit;
+    font-weight: 700;
+    color: var(--purple, #322470);
+    padding: 6px 8px;
+    border-radius: 999px;
+    transition: background .2s;
+}
+.user-trigger:hover,
+.user-trigger[aria-expanded="true"] { background: #f3ece4; }
+.user-trigger .ic { width: 16px; height: 16px; transition: transform .25s; }
+.user-trigger[aria-expanded="true"] .ic { transform: rotate(180deg); }
+.user-trigger:focus-visible { outline: 3px solid var(--gold, #edcc4d); outline-offset: 2px; }
+
+.user-avatar,
+.ud-avatar {
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--purple, #322470);
+    color: var(--gold, #edcc4d);
+    font-weight: 700;
+}
+.user-avatar { width: 34px; height: 34px; margin-left: 4px; font-size: 15px; }
+
+/* Panel dropdown */
+.user-dropdown {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 14px);
+    width: 290px;
+    background: #fff;
+    border: 1px solid #ece4da;
+    border-radius: 24px;
+    padding: 18px;
+    box-shadow: 0 20px 45px rgba(50, 36, 112, .18);
+    z-index: 200;
+    transform-origin: top right;
+    animation: udIn .18s ease-out;
+}
+.user-dropdown::before {
+    content: "";
+    position: absolute;
+    right: 28px; top: -7px;
+    width: 14px; height: 14px;
+    background: #fff;
+    border-left: 1px solid #ece4da;
+    border-top: 1px solid #ece4da;
+    transform: rotate(45deg);
+}
+@keyframes udIn {
+    from { opacity: 0; transform: translateY(-6px) scale(.97); }
+    to   { opacity: 1; transform: none; }
+}
+
+.ud-head { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+.ud-avatar { width: 46px; height: 46px; font-size: 19px; border-radius: 14px; flex-shrink: 0; }
+.ud-head b { display: block; color: var(--purple, #322470); font-size: 16px; }
+.ud-head small { display: block; color: #947d64; font-size: 12.5px; margin-top: 2px; word-break: break-all; }
+
+.ud-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #fbf1c9;
+    border: 1px solid #ecd78a;
+    color: var(--purple, #322470);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 6px 12px;
+    border-radius: 999px;
+    margin-bottom: 14px;
+}
+.ud-badge .ic { width: 14px; height: 14px; }
+
+.user-dropdown .ud-item {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    border: 0;
+    border-radius: 14px;
+    background: none;
+    font: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--purple, #322470);
+    text-decoration: none;
+    cursor: pointer;
+    text-align: left;
+    transition: background .2s;
+}
+.user-dropdown .ud-item .ic { width: 20px; height: 20px; color: var(--brown, #805d3b); }
+.user-dropdown .ud-item:hover { background: #f7f0e8; }
+.ud-sep { height: 1px; background: #ece4da; margin: 8px 0; }
+
+.user-dropdown .ud-logout { color: #c0392b; }
+.user-dropdown .ud-logout .ic { color: #c0392b; }
+.user-dropdown .ud-logout:hover { background: #fdecea; }
+
+/* Modal konfirmasi */
+.logout-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 300;
+    display: grid;
+    place-items: center;
+    padding: 20px;
+    background: rgba(33, 20, 84, .45);
+    backdrop-filter: blur(3px);
+}
+.logout-modal[hidden] { display: none; }
+.logout-box {
+    width: min(400px, 100%);
+    background: #fff;
+    border-radius: 30px;
+    padding: 34px 28px 26px;
+    text-align: center;
+    box-shadow: 0 24px 60px rgba(33, 20, 84, .3);
+    animation: udIn .2s ease-out;
+}
+.lo-icon {
+    width: 60px; height: 60px;
+    margin: 0 auto 16px;
+    border-radius: 18px;
+    background: #fdecea;
+    color: #c0392b;
+    display: grid; place-items: center;
+}
+.lo-icon .ic { width: 28px; height: 28px; }
+.logout-box h3 {
+    font-family: 'DM Serif Display', serif;
+    font-weight: 400;
+    font-size: 26px;
+    color: var(--purple, #322470);
+    margin-bottom: 8px;
+}
+.logout-box p { color: #806c5c; font-size: 14.5px; line-height: 1.6; margin-bottom: 24px; }
+.lo-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.lo-actions button {
+    height: 52px;
+    border-radius: 999px;
+    font: inherit;
+    font-weight: 700;
+    font-size: 15px;
+    cursor: pointer;
+    transition: transform .2s, background .2s;
+}
+.lo-actions button:hover { transform: translateY(-2px); }
+.lo-cancel { background: #f3ece4; border: 0; color: var(--purple, #322470); }
+.lo-confirm { background: var(--purple, #322470); border: 0; color: #fff; box-shadow: 0 10px 20px rgba(50, 36, 112, .25); }
+.lo-confirm:hover { background: var(--purple-dark, #211454); }
+
+@media (max-width: 650px) {
+    .user-name { display: none; }
+    .user-dropdown { width: min(290px, 86vw); }
+}
+
+/* Foto avatar (menimpa huruf inisial jika foto ada) */
+.user-avatar { position: relative; overflow: hidden; }
+.user-avatar img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }

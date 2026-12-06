@@ -1,0 +1,178 @@
+/* =========================================================
+   GROSIR BU DEWI: Halaman Daftar, disesuaikan dengan Figma
+   ---------------------------------------------------------
+   CARA PAKAI: tempel di PALING BAWAH public/assets/css/auth.css
+   (setelah semua @media). Semua aturan dibatasi ke .auth-register,
+   jadi halaman Masuk / Lupa Sandi / Konfirmasi tidak ikut berubah.
+   ========================================================= */
+
+
+/* ---------- PANEL KIRI ---------- */
+.auth-register .auth-panel {
+    padding: 48px 40px 56px;
+    border-radius: 30px;
+}
+
+.auth-register .panel-copy { margin-bottom: 56px; }
+.auth-register .panel-copy h1 {
+    margin-bottom: 14px;
+    font-size: clamp(34px, 3.3vw, 50px);
+}
+.auth-register .panel-copy p {
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+/* Foto keranjang: KOTAK dengan sudut membulat rata (bukan persegi panjang tinggi) */
+.auth-register .panel-visual {
+    width: min(76%, 380px);
+    margin: auto auto 0;
+    padding: 0;
+}
+.auth-register .panel-visual img {
+    height: auto;
+    aspect-ratio: 1 / 1;
+    border: 2px solid rgba(255, 255, 255, .8);
+    border-radius: 28px;
+    box-shadow: 0 18px 40px rgba(47, 34, 112, .12);
+}
+
+/* Lingkaran kuning di belakang foto (terpotong tepi panel) */
+.auth-register .blob {
+    top: -24px;
+    right: -105px;
+    width: 160px;
+    background: #EFE0A8;
+    opacity: .9;
+}
+
+/* Kartu melayang: lebih kecil, menempel di sudut foto */
+.auth-register .chip {
+    gap: 10px;
+    padding: 10px 16px 10px 10px;
+    border-radius: 16px;
+    white-space: nowrap;
+    box-shadow: 0 10px 24px rgba(47, 34, 112, .12);
+}
+.auth-register .chip b { font-size: 13px; line-height: 1.3; }
+.auth-register .chip small { font-size: 11px; line-height: 1.3; }
+.auth-register .chip-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
+    font-size: 16px;
+}
+.auth-register .chip-top {
+    top: -21px;
+    right: -6px;
+    bottom: auto;
+    left: auto;
+}
+.auth-register .chip-bottom {
+    bottom: -23px;
+    left: -7px;
+    top: auto;
+    right: auto;
+}
+
+
+/* ---------- KARTU FORM KANAN ---------- */
+.auth-register .auth-card {
+    padding: 40px 44px 36px;
+    border-radius: 32px;
+}
+.auth-register .card-head { padding-bottom: 16px; }
+.auth-register .eyebrow {
+    margin-bottom: 2px;
+    font-size: 11px;
+    letter-spacing: 1.8px;
+}
+.auth-register .auth-card h2,
+.auth-register .card-head h2 { font-size: clamp(26px, 2.2vw, 32px); }
+.auth-register .lead {
+    margin: 16px 0 22px;
+    font-size: 14px;
+    line-height: 1.7;
+}
+.auth-register .alert { padding: 12px 16px; font-size: 13px; }
+
+/* Baris Nama + WhatsApp */
+.auth-register .form-row { gap: 16px; }
+
+/* Field: label lebih kecil, input lebih ramping (pil) */
+.auth-register .field { margin-bottom: 14px; }
+.auth-register .field label { margin-bottom: 8px; font-size: 13px; }
+
+.auth-register .input-icon { left: 15px; font-size: 16px; }
+.auth-register .input-wrap input {
+    height: 42px;
+    padding: 0 44px 0 42px;
+    border-width: 1px;
+    font-size: 14px;
+}
+.auth-register .eye {
+    right: 6px;
+    width: 30px;
+    height: 30px;
+    font-size: 16px;
+}
+
+.auth-register .field-msg { margin-top: 6px; font-size: 12px; }
+
+/* Kekuatan kata sandi: satu bar tipis yang menyambung */
+.auth-register .strength { margin-top: 10px; }
+.auth-register .strength-row { font-size: 11px; }
+.auth-register .strength-bar {
+    gap: 0;
+    height: 6px;
+    margin: 6px 0 8px;
+    border-radius: 999px;
+    overflow: hidden;
+    background: #E8E2DD;
+}
+.auth-register .strength-bar i {
+    height: 100%;
+    border-radius: 0;
+    background: transparent;
+}
+.auth-register .hint { font-size: 11px; }
+
+/* Checkbox kotak kecil */
+.auth-register .check {
+    gap: 10px;
+    margin: 4px 0 20px;
+    font-size: 13px;
+}
+.auth-register .check-box {
+    width: 18px;
+    height: 18px;
+    margin-top: 1px;
+    border-width: 1.5px;
+    border-radius: 4px;
+}
+.auth-register .check-box .ic { width: 12px; height: 12px; }
+
+/* Tombol */
+.auth-register .btn-submit {
+    height: 50px;
+    gap: 10px;
+    border-radius: 16px;
+    font-size: 15px;
+    box-shadow: 0 10px 22px rgba(47, 34, 112, .22);
+}
+.auth-register .btn-submit .ic { width: 18px; height: 18px; }
+
+.auth-register .switch {
+    margin-top: 20px;
+    font-size: 14px;
+    color: var(--brown);
+}
+
+
+/* ---------- MOBILE: kembalikan ukuran yang nyaman disentuh ---------- */
+@media (max-width: 720px) {
+    .auth-register .auth-card { padding: 26px 18px; border-radius: 26px; }
+    .auth-register .form-row { gap: 0; }
+    .auth-register .input-wrap input { height: 48px; font-size: 16px; }
+    .auth-register .btn-submit { height: 52px; }
+}

@@ -1,0 +1,115 @@
+
+# ==========================================
+# OPERATING SYSTEM
+# ==========================================
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+*.lnk
+*~
+.directory
+.Trash-*
+
+# ==========================================
+# ENVIRONMENT DAN KREDENSIAL
+# ==========================================
+.env
+.env.*
+!.env.example
+
+.vagrant
+Vagrantfile
+
+# ==========================================
+# DEPENDENCIES
+# ==========================================
+/vendor/
+
+# ==========================================
+# CACHE, LOG, DAN SESSION
+# ==========================================
+/writable/cache/*
+!/writable/cache/index.html
+
+/writable/logs/*
+!/writable/logs/index.html
+
+/writable/session/*
+!/writable/session/index.html
+
+/writable/debugbar/*
+!/writable/debugbar/index.html
+
+/writable/tmp/*
+
+# ==========================================
+# UPLOAD SEMENTARA
+# ==========================================
+/writable/uploads/*
+!/writable/uploads/index.html
+
+# ==========================================
+# FILE BACKUP DAN DATABASE
+# ==========================================
+*.sql
+*.dump
+*.backup
+
+# ==========================================
+# PRIVATE KEY
+# ==========================================
+*.pem
+*.key
+*.p12
+*.pfx
+
+# ==========================================
+# FILE PENGUJIAN
+# ==========================================
+/test-koneksi.php
+/tests/coverage*
+/phpunit
+/phpunit.xml
+/phpunit.dist.xml
+
+# ==========================================
+# IDE DAN EDITOR
+# ==========================================
+.idea/
+*.iml
+.vscode/
+*.sublime-workspace
+*.sublime-project
+.phpintel
+
+# ==========================================
+# BUILD DAN TEMPORARY
+# ==========================================
+/build/
+/builds/
+/dist/
+/nbbuild/
+/nbdist/
+/nbproject/
+/nbactions.xml
+/nb-configuration.xml
+/.nb-gradle/
+/results/
+/_modules/
+/user_guide_src/build/
+/user_guide_src/cilexer/build/
+/user_guide_src/cilexer/dist/
+/user_guide_src/cilexer/pycilexer.egg-info/
+
+# ==========================================
+# FILE LAIN
+# ==========================================
+php_errors.log
+
+/public/uploads/*
+!/public/uploads/index.html
