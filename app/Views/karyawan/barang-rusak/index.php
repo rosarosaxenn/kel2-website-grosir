@@ -46,6 +46,35 @@ $chip = static function ($s) use ($statusTxt) {
     return '<span class="px-2 py-1 rounded-full text-[11px] font-semibold ' . $c . '">' . $i . ($statusTxt[$s] ?? $s) . '</span>';
 };
 
+// Status penanganan mengikuti keputusan yang disimpan Owner pada kolom tindakan.
+$chipPenanganan = static function ($r) use ($chip, $statusTxt) {
+    $penanganan = trim((string) ($r['penanganan'] ?? ''));
+
+    $keputusan = [
+        'dimusnahkan' => 'Dimusnahkan / Dibuang',
+        'digunakan_sendiri' => 'Digunakan Sendiri',
+        'retur_supplier' => 'Retur Supplier',
+        'Pemusnahan Fisik' => 'Pemusnahan Fisik',
+        'Digunakan Internal' => 'Digunakan Internal',
+        'Retur Supplier' => 'Retur Supplier',
+    ];
+
+    if ($penanganan !== '') {
+        $label = $keputusan[$penanganan] ?? $penanganan;
+        $kelas = in_array($penanganan, ['dimusnahkan', 'Pemusnahan Fisik'], true)
+            ? 'bg-red-100 text-red-700'
+            : 'bg-stone-200 text-stone-700';
+
+        return '<span class="px-2 py-1 rounded-full text-[11px] font-semibold ' . $kelas . '">✓ ' . esc($label) . '</span>';
+    }
+
+    if (($r['status'] ?? '') === 'menunggu_penanganan') {
+        return '<span class="px-2 py-1 rounded-full text-[11px] font-semibold bg-gold text-ink">● Menunggu Keputusan Owner</span>';
+    }
+
+    return $chip($r['status'] ?? '');
+};
+
 // $base dikirim controller: 'karyawan/barang-rusak' atau 'pemilik/barang-rusak'
 $hal  = site_url($base);
 $pref = $role === 'pemilik' ? 'pemilik' : 'karyawan';
@@ -120,7 +149,7 @@ $val = static fn ($k, $dflt = '') => old($k, $e[$k] ?? $dflt, false);
             <td><?= esc($r['kategori']) ?></td><td class="font-bold"><?= $q($r['jumlah']) ?> <?= esc($r['satuan']) ?></td>
             <td><span class="bg-sand rounded px-2 py-0.5"><?= $r['lokasi'] === 'gudang' ? 'Gudang' : 'Toko' ?></span></td><td><?= $tgl($r['tanggal_catat']) ?></td>
             <td><span class="px-2 py-1 rounded-full text-[10px] font-semibold <?= $r['status'] === 'selesai' ? 'bg-stone-200 text-stone-700' : 'bg-red-100 text-red-700' ?>"><?= esc($kond($r)) ?></span></td>
-            <td><?= $chip($r['status']) ?></td>
+            <td><?= $chipPenanganan($r) ?></td>
             <td class="text-center whitespace-nowrap"><a title="Lihat detail" href="<?= $url(['pilih' => $r['id']]) ?>#detail" class="inline-block px-1.5 py-1 rounded <?= $sel ? 'bg-ink text-white' : '' ?>">👁</a>
               <?php if ($edt): ?><a title="Ubah" href="<?= $hal ?>?edit=<?= $r['id'] ?>#formulir" class="px-1.5">✎</a><?php else: ?><a title="Dokumen" href="<?= $url(['pilih' => $r['id']]) ?>#detail" class="px-1.5">📄</a><?php endif ?></td></tr>
           <?php endforeach ?>
@@ -135,7 +164,7 @@ $val = static fn ($k, $dflt = '') => old($k, $e[$k] ?? $dflt, false);
       <?php if ($detail): $d = $detail; $edtD = in_array($d['status'], ['menunggu_pemeriksaan', 'menunggu_penanganan'], true); ?>
       <section id="detail" class="grid lg:grid-cols-5 gap-4">
         <div class="lg:col-span-3 bg-white rounded-2xl border p-5 flex flex-col">
-          <div class="flex flex-wrap items-center gap-2 mb-1"><span class="bg-ink text-white text-[10px] rounded px-2 py-0.5">Terpilih</span><span class="text-[11px] text-gray-500">ID Catatan: <?= esc($d['kode_catatan']) ?></span><span class="ml-auto"><?= $chip($d['status']) ?></span></div>
+          <div class="flex flex-wrap items-center gap-2 mb-1"><span class="bg-ink text-white text-[10px] rounded px-2 py-0.5">Terpilih</span><span class="text-[11px] text-gray-500">ID Catatan: <?= esc($d['kode_catatan']) ?></span><span class="ml-auto"><?= $chipPenanganan($d) ?></span></div>
           <h2 class="font-serif text-2xl text-ink font-bold"><?= esc($d['nama']) ?></h2>
           <div class="bg-sand rounded-xl p-4 mt-3 grid sm:grid-cols-2 gap-3 text-xs">
             <div><div class="text-[10px] text-gray-500">KATEGORI KOMODITAS</div><b><?= esc($d['kategori']) ?></b></div>

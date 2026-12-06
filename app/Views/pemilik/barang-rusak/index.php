@@ -48,6 +48,27 @@ foreach ($temuan as $t) {
 }
 
 $tanpaFilter = ($filter === '');
+
+$menu = [
+    ['Dashboard', 'fa-table-cells-large', 'pemilik/dashboard', '', ''],
+    ['Data Produk', 'fa-box', 'pemilik/produk', '', ''],
+    ['Kategori Barang', 'fa-tags', 'pemilik/kategori', '', ''],
+    ['Persediaan', 'fa-warehouse', 'pemilik/persediaan', '12 Menipis', 'b-red'],
+    ['Pembelian', 'fa-cart-shopping', 'pemilik/pembelian', '', ''],
+    ['Penjualan', 'fa-receipt', 'pemilik/penjualan', '', ''],
+    ['Data Pelanggan', 'fa-users', 'pemilik/pelanggan', '', ''],
+    ['Data Supplier', 'fa-truck', 'pemilik/supplier', '', ''],
+    ['Utang Pelanggan', 'fa-file-invoice-dollar', 'pemilik/utang-pelanggan', '', ''],
+    ['Pesanan Online', 'fa-bag-shopping', 'pemilik/pesanan-online', '5 Baru', 'b-red'],
+    ['Pesanan WhatsApp', 'fa-comment-dots', 'pemilik/pesanan-whatsapp', '8 Chat', 'b-teal'],
+    ['Barang Rusak & Kadaluwarsa', 'fa-triangle-exclamation', 'pemilik/barang-rusak', '', ''],
+    ['Retur Barang', 'fa-rotate-left', 'pemilik/retur', '', ''],
+    ['Stok Opname', 'fa-clipboard-check', 'pemilik/stok-opname', '', ''],
+    ['Laporan Bisnis', 'fa-chart-column', 'pemilik/laporan', '', '']
+];
+
+$menuAktif = 'pemilik/barang-rusak';
+
 $tabs = [
     ''                   => ['Semua Kasus (' . ($jmlRusak + $jmlExp) . ')'],
     'Rusak'              => ['Barang Rusak / Cacat Fisik (' . $jmlRusak . ')'],
@@ -127,6 +148,165 @@ $urlTab = static function ($k) {
         h4 {
             font-family: 'Playfair Display', serif;
             color: #35256f
+        }
+
+        /* SIDEBAR (sama dengan Utang Pelanggan) */
+        .sidebar {
+            position: fixed;
+            inset: 0 auto 0 0;
+            width: 260px;
+            background: var(--purple);
+            color: #fff;
+            padding: 18px 12px;
+            overflow-y: auto;
+            z-index: 10;
+            display: flex;
+            flex-direction: column
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 2px 6px 18px;
+            font-weight: 800;
+            font-size: 13px;
+            font-family: 'Playfair Display', serif
+        }
+
+        .brand-icon {
+            width: 48px;
+            height: 48px;
+            background: #fff;
+            border-radius: 12px;
+            display: grid;
+            place-items: center;
+            flex-shrink: 0;
+            overflow: hidden
+        }
+
+        .brand-icon img {
+            width: 88%;
+            height: 88%;
+            object-fit: contain;
+            display: block
+        }
+
+        .brand small {
+            display: block;
+            font-family: 'DM Sans';
+            font-size: 8px;
+            color: var(--yellow);
+            letter-spacing: 1px;
+            margin-top: 3px
+        }
+
+        .brand .fa-angles-left {
+            margin-left: auto;
+            color: #a69acb;
+            font-size: 11px
+        }
+
+        .menu-title {
+            font-size: 8px;
+            letter-spacing: 1.5px;
+            color: #a69acb;
+            font-weight: 800;
+            padding: 10px 8px
+        }
+
+        .nav {
+            display: grid;
+            gap: 3px
+        }
+
+        .nav a {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            padding: 10px;
+            border-radius: 8px;
+            font-size: 11px;
+            color: #ddd6ef
+        }
+
+        .nav a i {
+            width: 15px;
+            text-align: center
+        }
+
+        .nav a:hover,
+        .nav a.active {
+            background: var(--yellow);
+            color: var(--purple);
+            font-weight: 800
+        }
+
+        .badge-menu {
+            margin-left: auto;
+            padding: 3px 7px;
+            border-radius: 12px;
+            font-size: 8px;
+            color: #fff;
+            font-weight: 700
+        }
+
+        .b-red {
+            background: #db483d
+        }
+
+        .b-teal {
+            background: #2f8f8a
+        }
+
+        .profile-sidebar {
+            margin-top: auto;
+            padding-top: 12px;
+            border-top: 1px solid #51458a
+        }
+
+        .profile-item {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            padding: 10px;
+            border-radius: 8px;
+            font-size: 11px;
+            color: #ddd6ef
+        }
+
+        .profile-item .profile-photo {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--yellow);
+            background: #fff;
+            flex-shrink: 0;
+            display: block
+        }
+
+        .profile-item .profile-info {
+            min-width: 0;
+            line-height: 1.4
+        }
+
+        .profile-item b {
+            color: #fff
+        }
+
+        .profile-item small {
+            color: #a69acb;
+            font-size: 9px
+        }
+
+        .profile-item .logout-ico {
+            margin-left: auto;
+            color: #a69acb
+        }
+
+        .profile-item .logout-ico:hover {
+            color: var(--yellow)
         }
 
         /* TOPBAR */
@@ -249,10 +429,9 @@ $urlTab = static function ($k) {
         /* HEAD */
         .page-head {
             display: flex;
-            flex-direction: column;
-            justify-content: flex-start;
+            justify-content: space-between;
+            gap: 16px;
             align-items: flex-start;
-            gap: 14px;
             margin-bottom: 20px
         }
 
@@ -270,17 +449,9 @@ $urlTab = static function ($k) {
 
         .actions {
             display: flex;
-            flex-direction: row;
-            justify-content: flex-start;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 10px;
-            width: 100%;
-            min-width: 0
-        }
-
-        .actions .btn {
-            min-height: 40px;
+            flex-direction: column;
+            gap: 8px;
+            min-width: 270px
         }
 
         .btn {
@@ -1295,8 +1466,7 @@ $urlTab = static function ($k) {
             }
 
             .actions {
-                margin-top: 4px;
-                justify-content: flex-start;
+                margin-top: 12px;
                 min-width: 0
             }
 
@@ -1343,7 +1513,43 @@ $urlTab = static function ($k) {
 
 <body>
 
-    <?= view('partials/pemilik/sidebar', ['menuAktif' => 'pemilik/barang-rusak']) ?>
+    <!-- ===== SIDEBAR (sama dengan Utang Pelanggan) ===== -->
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon"><img src="<?= base_url('assets/images/logo/Logo Grosir Bu Dewi Berwarna-warni.png') ?>" alt="Logo Grosir Bu Dewi"></div>
+            <div>GROSIR BU DEWI<small>● OWNER CONSOLE</small></div>
+            <i class="fa-solid fa-angles-left"></i>
+        </div>
+
+        <div class="menu-title">MENU UTAMA TOKO</div>
+        <nav class="nav">
+            <?php foreach ($menu as $m): ?>
+                <a href="<?= base_url($m[2]) ?>" class="<?= $m[2] === $menuAktif ? 'active' : '' ?>">
+                    <i class="fa-solid <?= $m[1] ?>"></i> <?= esc($m[0]) ?>
+                    <?php if ($m[3]): ?><span class="badge-menu <?= $m[4] ?>"><?= esc($m[3]) ?></span><?php endif; ?>
+                </a>
+            <?php endforeach; ?>
+        </nav>
+
+        <div class="menu-title" style="margin-top:8px">HAK AKSES & PENGATURAN</div>
+        <nav class="nav">
+            <a href="<?= base_url('pemilik/karyawan') ?>"><i class="fa-solid fa-user-gear"></i> Manajemen Karyawan</a>
+            <a href="<?= base_url('pemilik/pengaturan-toko') ?>"><i class="fa-solid fa-gear"></i> Pengaturan Toko</a>
+        </nav>
+
+        <div class="profile-sidebar">
+            <div class="profile-item">
+                <img src="<?= base_url('assets/images/pemilik/foto-bu-dewi.jpg') ?>" alt="Foto profil Bu Dewi" class="profile-photo"
+                    onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';">
+                <span style="display:none;width:38px;height:38px;border-radius:50%;background:var(--yellow);color:var(--purple);place-items:center;font-size:11px;font-weight:800;flex-shrink:0;">BD</span>
+                <span class="profile-info">
+                    <b><?= esc($namaPemilik) ?></b>
+                    <p><small>Pemilik</small></p>
+                </span>
+                <a href="<?= base_url('logout') ?>" class="logout-ico" title="Keluar"><i class="fa-solid fa-right-from-bracket"></i></a>
+            </div>
+        </div>
+    </aside>
 
     <main class="main">
 
@@ -1497,6 +1703,11 @@ $urlTab = static function ($k) {
                                         $statusKeputusan = 'Menunggu Keputusan Owner';
                                     }
 
+                                    // Normalisasi jenis agar nilai rusak/Rusak tetap terbaca sama.
+                                    $jenisTemuan = strtolower(trim((string) ($item['jenis'] ?? '')));
+                                    $isRusak = in_array($jenisTemuan, ['rusak', 'barang rusak', 'kerusakan fisik'], true);
+                                    $isKedaluwarsa = in_array($jenisTemuan, ['kedaluwarsa', 'kadaluarsa', 'expired', 'barang kedaluwarsa'], true);
+
                                     $menunggu = ($statusKeputusan === 'Menunggu Keputusan Owner');
                                     $terpilih = $detail && (string) $detail['id_kerusakan'] === (string) $item['id_kerusakan'];
                                     ?>
@@ -1508,7 +1719,15 @@ $urlTab = static function ($k) {
                                             <div class="nm"><?= esc($item['nama_barang']) ?></div>
                                             <div class="muted">SKU: <?= esc($item['kode_barang']) ?></div>
                                         </td>
-                                        <td><span class="badge <?= $item['jenis'] === 'Rusak' ? 'b-rusak' : 'b-exp' ?>"><?= $item['jenis'] === 'Rusak' ? 'Kerusakan Fisik' : 'Kedaluwarsa' ?></span></td>
+                                        <td>
+                                            <?php if ($isRusak): ?>
+                                                <span class="badge b-rusak">Kerusakan Fisik</span>
+                                            <?php elseif ($isKedaluwarsa): ?>
+                                                <span class="badge b-exp">Kedaluwarsa</span>
+                                            <?php else: ?>
+                                                <span class="badge"><?= esc($item['jenis'] ?? '-') ?></span>
+                                            <?php endif; ?>
+                                        </td>
                                         <td><span class="qty"><?= esc($item['jumlah']) ?> <?= esc($item['singkatan'] ?? '') ?></span></td>
                                         <td><?= esc($item['lokasi']) ?></td>
                                         <td><?= !empty($item['tanggal_catat']) ? date('d M Y', strtotime($item['tanggal_catat'])) : '-' ?></td>

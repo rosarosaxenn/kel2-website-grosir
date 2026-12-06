@@ -164,6 +164,7 @@ class BarangRusakKedaluwarsaModel extends Model
             'kerugian' => (float) ($row['kerugian'] ?? 0),
         ];
     }
+
     public function getStok($idToko, $idBarang, $lokasi)
     {
         return $this->db->table('stok')
@@ -189,9 +190,16 @@ class BarangRusakKedaluwarsaModel extends Model
     /**
      * Memproses keputusan secara atomik. Baris temuan dan stok dikunci agar
      * dua permintaan bersamaan tidak mengurangi stok yang sama dua kali.
+     * Status NULL dan string kosong juga diperlakukan sebagai menunggu keputusan.
      */
     public function prosesKeputusan($id, $idToko, $keputusan, $idPengguna, $catatan = '')
     {
+        $pilihan = ['Pemusnahan Fisik', 'Digunakan Internal', 'Retur Supplier'];
+
+        if (!in_array($keputusan, $pilihan, true)) {
+            throw new \InvalidArgumentException('Pilihan keputusan tidak valid.');
+        }
+
         $this->db->transBegin();
 
         try {
@@ -205,7 +213,8 @@ class BarangRusakKedaluwarsaModel extends Model
                 throw new \RuntimeException('Data temuan tidak ditemukan.');
             }
 
-            if ($temuan['tindakan'] !== 'Menunggu Keputusan Owner') {
+            $statusSaatIni = trim((string) ($temuan['tindakan'] ?? ''));
+            if ($statusSaatIni !== '' && $statusSaatIni !== 'Menunggu Keputusan Owner') {
                 throw new \RuntimeException('Temuan sudah pernah diproses.');
             }
 
@@ -223,18 +232,24 @@ class BarangRusakKedaluwarsaModel extends Model
             $jumlah = (float) $temuan['jumlah'];
             $stokSekarang = (float) $stok['jumlah'];
 
+            if ($jumlah <= 0) {
+                throw new \RuntimeException('Jumlah temuan harus lebih besar dari nol.');
+            }
+
             if ($stokSekarang < $jumlah) {
                 throw new \RuntimeException('Stok tidak mencukupi untuk penyesuaian.');
             }
 
-            $this->db->table('stok')->where('id_stok', $stok['id_stok'])->update([
-                'jumlah' => $stokSekarang - $jumlah,
-                'updated_at' => date('Y-m-d H:i:s'),
-            ]);
+            $this->db->table('stok')
+                ->where('id_stok', $stok['id_stok'])
+                ->update([
+                    'jumlah' => $stokSekarang - $jumlah,
+                    'updated_at' => date('Y-m-d H:i:s'),
+                ]);
 
             $keterangan = 'Barang rusak/kedaluwarsa #' . $temuan['id_kerusakan'] . ' - Keputusan: ' . $keputusan;
-            if ($catatan !== '') {
-                $keterangan .= ' - ' . $catatan;
+            if (trim((string) $catatan) !== '') {
+                $keterangan .= ' - ' . trim((string) $catatan);
             }
 
             $this->db->table('mutasi_stok')->insert([
@@ -252,10 +267,11 @@ class BarangRusakKedaluwarsaModel extends Model
             $this->db->table($this->table)
                 ->where('id_kerusakan', (int) $id)
                 ->where('id_toko', (int) $idToko)
-                ->where('tindakan', 'Menunggu Keputusan Owner')
                 ->update([
                     'tindakan' => $keputusan,
-                    'catatan' => $catatan !== '' ? $catatan : $temuan['catatan'],
+                    'catatan' => trim((string) $catatan) !== ''
+                        ? trim((string) $catatan)
+                        : ($temuan['catatan'] ?? null),
                 ]);
 
             if ($this->db->transStatus() === false || $this->db->affectedRows() < 1) {
